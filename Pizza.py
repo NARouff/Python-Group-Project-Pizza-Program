@@ -1,72 +1,77 @@
 # Pizza.py
 # This is the object definitions for pizza and pizza ingredients
+from types import MappingProxyType
+class Ingredients:
+    def __init__(self):
+        raw_items = {
+            #| Item # | Category | Measure | Max Quantity |
+            #| :--- | :--- | :--- | :--- |
+            #| 1a (OR) | Crust - regular | each | 1 |
+            #| 1b | Crust - gluten-free | each | 1 |
+            #| 2 | Red Sauce | 1/4 cup | 2 |
+            #| 3 | Pizza cheese | 1/4 cup | 2 |
+            #| 4 | Diced onion | 1/8 cup | 2 |
+            #| 5 | Diced green pepper | 1/8 cup | 2 |
+            #| 6 | Pepperoni | 2 pieces | 4 |
+            #| 7 | Sliced mushroom | 1/8 cup | 2 |
+            #| 8 | Diced jalapenos | 1/8 cup | 2 |
+            #| 9 | Sardines | each | 4 |
+            #| 10 | Pineapple Chunks | 2 pieces | 4 |
+            #| 11 | Tofu | 1/4 cup | 2 |
+            #| 12 | Ham Chunks | 4 pieces | 4 |
+            #| 13 | Dry red pepper | Generous sprinkle | 4 |
+            #| 14 | Dried basil | Generous sprinkle | 2 |
+            "1a": ("Crust - regular", "each", 1),
+            "1b": ("Crust - gluten-free", "each", 1),
+            "2":  ("Red Sauce", "1/4 cup", 2),
+            "3":  ("Pizza cheese", "1/4 cup", 2),
+            "4":  ("Diced onion", "1/8 cup", 2),
+            "5":  ("Diced green pepper", "1/8 cup", 2),
+            "6":  ("Pepperoni", "2 pieces", 4),
+            "7":  ("Sliced mushroom", "1/8 cup", 2),
+            "8":  ("Diced jalapenos", "1/8 cup", 2),
+            "9":  ("Sardines", "each", 4),
+            "10": ("Pineapple Chunks", "2 pieces", 4),
+            "11": ("Tofu", "1/4 cup", 2),
+            "12": ("Ham Chunks", "4 pieces", 4),
+            "13": ("Dry red pepper", "Generous sprinkle", 4),
+            "14": ("Dried basil", "Generous sprinkle", 2)
+        }
+        self._items = MappingProxyType(raw_items)
+
+    def get_ingredients_list(self):
+        return self._items
 
 class Pizza:
-    pass; #temp filler 
-class Ingredients:
-    def __init__(self, name="", item_number=0, measure="", max_qty=1):
-        self.name = name
-        self.item_number = item_number
-        self.measure = measure
-        self.max_qty=1
-    def __str__(self):
-        return f"{self.item_number}: {self.name}, Measure: {self.measure}, Max Qty: {self.max_qty}x"
-    def __repr__(self):
-        return f"{self.item_number}: {self.name}, Measure: {self.measure}, Max Qty: {self.max_qty}x"
+    def __init__(self):
+        self.__crust = ""
+        self.__options = {} #make this no more than 7 items
+        self.menu = Ingredients().get_ingredients_list()
+
+    def add_crust(self, crust: str):
+        if crust == "1a" or crust == "1b":
+            self.__crust = crust
+        else:
+            raise ValueError("Invalid crust type")
+        return self.__crust + " added to pizza"
     
+    def add_option(self, ingredient: str, quantity: int):
+        if ingredient not in self.menu.keys() or ingredient in ("1a","1b"):
+            raise ValueError("Invalid ingredient")
+        if len(self.__options.keys()) >= 7:
+            raise ValueError("Maximum number of ingredients reached")
+        if (ingredient in self.__options):
+            raise ValueError("Ingredient already exists")
+        if type(quantity) is not int:
+            raise ValueError("Quantity must be an integer")
+        max_qty = self.menu[ingredient][2]
+        if quantity > max_qty or quantity <= 0:
+            raise ValueError("Quantity must be less than or equal to " + str(max_qty) + " and greater than 0")
+        self.__options[ingredient] = quantity
+        return ingredient + ": " + str(quantity) + " added to pizza"
+                    
+    def get_menu(self):
+        return self.menu
 
-
-# creates all possible ingredients as an instance of the Ingredients class
-i1a =  Ingredients("Crust - regular", "1a", "each", 1)      
-i1b =  Ingredients("Crust - gluten-free", "1b", "each", 1)
-i2 =  Ingredients("Red Sauce", "2", "1/4 cup", 2)
-i3 =  Ingredients("Pizza cheese", "3", "1/4 cup", 2)
-i4 =  Ingredients("Diced onion", "4", "1/8 cup", 2)
-i5 =  Ingredients("Diced green pepper", "5", "1/8 cup", 2)
-i6 =  Ingredients("Pepperoni", "6", "2 pieces", 4)
-i7 =  Ingredients("Sliced mushroom", "7", "1/8 cup", 2)
-i8 =  Ingredients("Diced jalapenos", "8", "1/8 cup", 2)
-i9 =  Ingredients("Sardines", "9", "each", 4)
-i10 =  Ingredients("Pineapple Chunks", "10", "2 pieces", 4)
-i11 =  Ingredients("Tofu", "11", "1/4 cup", 2)
-i12 =  Ingredients("Ham Chunks", "12", "4 pieces", 4)
-i13 =  Ingredients("Dry red pepper", "13", "Generous sprinkle", 4)
-i14 =  Ingredients("Dried basil", "14", "Generous sprinkle", 2)
-
-
-
-# create empty list for crusts in toppings
-crusts = [] 
-toppings = []
-
-# appends crusts to list
-crusts.append(i1a)
-crusts.append(i1b)
-
-# appends toppings to list
-toppings.append(i2)
-toppings.append(i3)
-toppings.append(i4)
-toppings.append(i5)
-toppings.append(i6)
-toppings.append(i7)
-toppings.append(i8)
-toppings.append(i9)
-toppings.append(i10)
-toppings.append(i11)
-toppings.append(i12)
-toppings.append(i13)
-toppings.append(i14)
-
-# I split them into two separate lists to make it easier in the selection step.
-
-
-# create two functions to print the list contents for use in selection menu.
-def display_crust():
-    for item in crusts:
-        print(item)
-
-
-def display_toppings():
-    for item in toppings:
-        print(item)
+    def get_pizza(self):
+        return self.__crust, MappingProxyType(self.__options)
