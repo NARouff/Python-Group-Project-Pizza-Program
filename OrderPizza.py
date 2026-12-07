@@ -55,3 +55,6 @@ def ChooseOptions():
 
 		except ValueError as e:
 			print(f"Error: {e}")
+
+def DisplayPizza():
+	return
