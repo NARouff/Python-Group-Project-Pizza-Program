@@ -18,18 +18,40 @@ def ChooseCrust():
 
 def ChooseOptions():
 	print("Toppings")
-	total = 0
-	while total < 7:
+	while True:
 		try:
-			print("Item # | Category | Measure | Max Quantity |\n| 2 | Red Sauce | 1/4 cup | 2 |\n| 3 | Pizza cheese | 1/4 cup | 2 |\n| 4 | Diced onion | 1/8 cup | 2 |\n| 5 | Diced green pepper | 1/8 cup | 2 |\n| 6 | Pepperoni | 2 pieces | 4 |\n| 7 | Sliced mushroom | 1/8 cup | 2 |\n| 8 | Diced jalapenos | 1/8 cup | 2 |\n| 9 | Sardines | each | 4 |\n| 10 | Pineapple Chunks | 2 pieces | 4 |\n| 11 | Tofu | 1/4 cup | 2 |\n| 12 | Ham Chunks | 4 pieces | 4 |\n| 13 | Dry red pepper | Generous sprinkle | 4 |\n| 14 | Dried basil | Generous sprinkle | 2 |\n| 15 | Finished! |")
-			input1 = input("Choose Ingredient to add: ")
-			if input1 == "15":
+			#print("Item # | Category | Measure | Max Quantity |\n| 2 | Red Sauce | 1/4 cup | 2 |\n| 3 | Pizza cheese | 1/4 cup | 2 |\n| 4 | Diced onion | 1/8 cup | 2 |\n| 5 | Diced green pepper | 1/8 cup | 2 |\n| 6 | Pepperoni | 2 pieces | 4 |\n| 7 | Sliced mushroom | 1/8 cup | 2 |\n| 8 | Diced jalapenos | 1/8 cup | 2 |\n| 9 | Sardines | each | 4 |\n| 10 | Pineapple Chunks | 2 pieces | 4 |\n| 11 | Tofu | 1/4 cup | 2 |\n| 12 | Ham Chunks | 4 pieces | 4 |\n| 13 | Dry red pepper | Generous sprinkle | 4 |\n| 14 | Dried basil | Generous sprinkle | 2 |\n| 15 | Finished! |")
+			if len(pizzaclass.get_options()) == 7:
+				print("You have reached the maximum number of toppings. Order Complete.")
 				break
-			input2 = int(input("How many would you like: "))
-			if total + input2 > 7:
-				print(f"Sorry, thats too many toppings! You currently have {total} of 7 ingredients chosen.")
+
+			toppings_menu = pizzaclass.get_menu_toppings()
+			chosen = pizzaclass.get_options()
+			for item_id, (name, measure, max_qty) in toppings_menu.items():
+				if item_id not in chosen:
+					print(f"{item_id} : {name}")
+			ingredient_input = input("Choose Ingredient to add: ")
+			if ingredient_input in toppings_menu and ingredient_input not in chosen:
+				print(f"You can have up to {toppings_menu[ingredient_input][2]} of {toppings_menu[ingredient_input][1]}")
+				qty_input = int(input("How many would you like?: "))
+				if qty_input <= toppings_menu[ingredient_input][2]:
+					print(pizzaclass.add_option(ingredient_input, qty_input))
+				else:
+					print("Error: Invalid quantity")
+					continue
+			else:
+				print("Error: Invalid topping")
 				continue
-			print(pizzaclass.add_option(input1, input2))
-			total += input2
+
+			#print("Item # | Category | Measure | Max Quantity |\n| 2 | Red Sauce | 1/4 cup | 2 |\n| 3 | Pizza cheese | 1/4 cup | 2 |\n| 4 | Diced onion | 1/8 cup | 2 |\n| 5 | Diced green pepper | 1/8 cup | 2 |\n| 6 | Pepperoni | 2 pieces | 4 |\n| 7 | Sliced mushroom | 1/8 cup | 2 |\n| 8 | Diced jalapenos | 1/8 cup | 2 |\n| 9 | Sardines | each | 4 |\n| 10 | Pineapple Chunks | 2 pieces | 4 |\n| 11 | Tofu | 1/4 cup | 2 |\n| 12 | Ham Chunks | 4 pieces | 4 |\n| 13 | Dry red pepper | Generous sprinkle | 4 |\n| 14 | Dried basil | Generous sprinkle | 2 |\n| 15 | Finished! |")
+			if len(pizzaclass.get_options()) == 7:
+				print("You have reached the maximum number of toppings. Order Complete.")
+				break
+
+			exit_input = input("Do you want to quit? [y/N]")
+			if exit_input == "y" or exit_input == "Y":
+				print("Order Complete.")
+				break
+
 		except ValueError as e:
 			print(f"Error: {e}")

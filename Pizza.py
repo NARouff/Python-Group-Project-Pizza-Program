@@ -72,5 +72,25 @@ class Pizza:
     def get_menu(self):
         return self.menu
 
+    def get_menu_crusts(self):
+        menu_crusts = {}
+        for item in self.menu.keys():
+            if item == "1a" or item == "1b":
+                menu_crusts[item] = self.menu[item]
+        return menu_crusts
+
+    def get_menu_toppings(self):
+        menu_toppings = {}
+        for item in self.menu.keys():
+            if item != "1a" and item != "1b":
+                menu_toppings[item] = self.menu[item]
+        return menu_toppings
+
+    def get_crust(self):
+        return self.__crust
+
+    def get_options(self):
+        return self.__options
+
     def get_pizza(self):
         return self.__crust, MappingProxyType(self.__options)
