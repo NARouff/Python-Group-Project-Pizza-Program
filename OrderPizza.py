@@ -28,7 +28,7 @@ def ChooseOptions():
 			if total + input2 > 7:
 				print(f"Sorry, thats too many toppings! You currently have {total} of 7 ingredients chosen.")
 				continue
-			total += input2
 			print(pizzaclass.add_option(input1, input2))
+			total += input2
 		except ValueError as e:
 			print(f"Error: {e}")
