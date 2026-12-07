@@ -57,4 +57,14 @@ def ChooseOptions():
 			print(f"Error: {e}")
 
 def DisplayPizza():
-	return
+	try:
+		crust = pizzaclass.get_crust()
+		toppings = pizzaclass.get_options()
+		menu = pizzaclass.get_menu()
+
+		print("Your pizza recipe: ")
+		print(f"{menu[crust][0]}")
+		for item, qty in toppings.items():
+			print(f"{menu[item][0]}: {qty} x {menu[item][1]}")
+	except ValueError as e:
+		print(f"Error: {e}")

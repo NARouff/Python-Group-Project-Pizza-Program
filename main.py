@@ -6,3 +6,4 @@ print("Welcome to Pizza System!")
 
 o.ChooseCrust()
 o.ChooseOptions()
+o.DisplayPizza()
