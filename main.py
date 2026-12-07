@@ -1,5 +1,8 @@
 # demo runner for pizza ordering program, used to test the program
-import OrderPizza;
+import OrderPizza as o;
+import Pizza as p;
 
-OrderPizza.chooseCrust()
-OrderPizza.chooseToppings()
+print("Welcome to Pizza System!")
+
+o.ChooseCrust()
+o.ChooseOptions()

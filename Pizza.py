@@ -49,27 +49,32 @@ class Pizza:
         self.menu = Ingredients().get_ingredients_list()
 
     def add_crust(self, crust: str):
-        if crust == "1a" or crust == "1b":
-            self.__crust = crust
-        else:
-            raise ValueError("Invalid crust type")
-        return self.__crust + " added to pizza"
+        try:
+            if crust == "1a" or crust == "1b":
+                self.__crust = crust
+            else:
+                raise ValueError("Invalid crust type")
+            return self.__crust + " added to pizza"
+        except ValueError as e:
+            print(f"Error: {e}")
     
     def add_option(self, ingredient: str, quantity: int):
-        if ingredient not in self.menu.keys() or ingredient in ("1a","1b"):
-            raise ValueError("Invalid ingredient")
-        if len(self.__options.keys()) >= 7:
-            raise ValueError("Maximum number of ingredients reached")
-        if (ingredient in self.__options):
-            raise ValueError("Ingredient already exists")
-        if type(quantity) is not int:
-            raise ValueError("Quantity must be an integer")
-        max_qty = self.menu[ingredient][2]
-        if quantity > max_qty or quantity <= 0:
-            raise ValueError("Quantity must be less than or equal to " + str(max_qty) + " and greater than 0")
-        self.__options[ingredient] = quantity
-        return ingredient + ": " + str(quantity) + " added to pizza"
-                    
+        try:    
+            if ingredient not in self.menu.keys() or ingredient in ("1a","1b"):
+                raise ValueError("Invalid ingredient")
+            if len(self.__options.keys()) >= 7:
+                raise ValueError("Maximum number of ingredients reached")
+            if (ingredient in self.__options):
+                raise ValueError("Ingredient already exists")
+            if type(quantity) is not int:
+                raise ValueError("Quantity must be an integer")
+            max_qty = self.menu[ingredient][2]
+            if quantity > max_qty or quantity <= 0:
+                raise ValueError("Quantity must be less than or equal to " + str(max_qty) + " and greater than 0")
+            self.__options[ingredient] = quantity
+            return ingredient + ": " + str(quantity) + " added to pizza"
+        except ValueError as e:
+            print(f"Error: {e}")
     def get_menu(self):
         return self.menu
 
