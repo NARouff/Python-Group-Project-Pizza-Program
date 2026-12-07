@@ -37,25 +37,25 @@ class Ingredients:
             "13": ("Dry red pepper", "Generous sprinkle", 4),
             "14": ("Dried basil", "Generous sprinkle", 2)
         }
-        self._items = MappingProxyType(raw_items)
+        self._items = MappingProxyType(raw_items) #make this immutable
 
-    def get_ingredients_list(self):
+    def get_ingredients_list(self): #accessor for the true menu
         return self._items
 
 class Pizza:
     def __init__(self):
-        self.__crust = ""
-        self.__options = {} #make this no more than 7 items
-        self.menu = Ingredients().get_ingredients_list()
+        self.__crust = "" #crust var
+        self.__options = {} #options var
+        self.menu = Ingredients().get_ingredients_list() #menu var
 
-    def add_crust(self, crust: str):
+    def add_crust(self, crust: str): #selecting a crust
         if crust == "1a" or crust == "1b":
             self.__crust = crust
         else:
             raise ValueError("Invalid crust type")
         return self.__crust + " added to pizza"
     
-    def add_option(self, ingredient: str, quantity: int):
+    def add_option(self, ingredient: str, quantity: int): #adding topping, puts through a battery of verification
         if ingredient not in self.menu.keys() or ingredient in ("1a","1b"):
             raise ValueError("Invalid ingredient")
         if len(self.__options.keys()) >= 7:
@@ -72,25 +72,25 @@ class Pizza:
     def get_menu(self):
         return self.menu
 
-    def get_menu_crusts(self):
+    def get_menu_crusts(self): #accessor for menu crusts only
         menu_crusts = {}
         for item in self.menu.keys():
             if item == "1a" or item == "1b":
                 menu_crusts[item] = self.menu[item]
         return menu_crusts
 
-    def get_menu_toppings(self):
+    def get_menu_toppings(self): #accessor for menu toppings only
         menu_toppings = {}
         for item in self.menu.keys():
             if item != "1a" and item != "1b":
                 menu_toppings[item] = self.menu[item]
         return menu_toppings
 
-    def get_crust(self):
+    def get_crust(self): #accessor for current crust
         return self.__crust
 
-    def get_options(self):
+    def get_options(self): #accessor for current options
         return self.__options
 
-    def get_pizza(self):
+    def get_pizza(self): #accessor for the whole pizza, unused
         return self.__crust, MappingProxyType(self.__options)
