@@ -1,0 +1,324 @@
+Nova Rouff has changed the group setting for 'Who can join' to 'Anyone'.
+Hudhaifa Bakaye has joined the group
+
+Hudhaifa Bakaye
+Hudhaifa Bakaye2:06 PM
+hi
+
+Nova Rouff
+Nova Rouff (You)2:21 PM
+Hello!
+Ethan has joined the group
+
+Ethan
+Ethan5:58 PM
+Sorry, I was mistaken on for the introduce assignment, thought it was talking about the original one from earlier this semester😅
+Also it looks like the assignment for tonight is a solo one, the first group one isn't until next week, so we have some time.
+
+Hudhaifa Bakaye
+Hudhaifa Bakaye6:28 PM
+alright
+November 11
+Daley, Micah has joined the group
+November 16
+
+DM
+Daley, Micah12:02 PM
+So what’s the situation?
+November 20
+
+Nova Rouff
+Nova Rouff (You)11:13 AM
+Hey All, sorry for vanishing like that, this week was a mess on my end. Does anyone want to be group leader?
+November 21
+
+DM
+Daley, Micah3:59 PM
+It’s up to you all
+Friday
+
+Nova Rouff
+Nova Rouff (You)10:51 PM
+All right, looks like there is something due this weekend, and we have a prior assignment we need to catch up on.
+Ill take the lead since no one is stepping up
+Nova Rouff deleted their message
+
+Nova Rouff
+Nova Rouff (You)11:05 PM
+To be clear; I can do this project solo, but I'm going to be honest with the professor about what work I did. I would rather not do that. I'm partly to blame for dropping away due to other responsibilities, but I cannot be the only one putting effort in. I'm going to set up a github repo for this, likely get some boiler plate built up. I'm busy tomorrow, but I will touch base again tomorrow night to see what is missing. If I don't see anything by Sunday morning, I'll be finishing it out and submitting it sometime Sunday afternoon or evening. If you send me your github username, I will add you directly, otherwise you can fork and submit a pull request.
+GitHub - NARouff/Python-Group-Project-Pizza-Program
+GitHub
+GitHub
+GitHub - NARouff/Python-Group-Project-Pizza-Program
+Contribute to NARouff/Python-Group-Project-Pizza-Program development by creating an account on GitHub.
+Scaffolding set up.
+Yesterday
+
+Ethan
+Ethan1:12 PM
+Ive got the class information for the ingredients done I think, currently working on the ordering part right now, ill do a push in a few hours with what I have so far. I noticed you had two classes set, one for pizza and one for ingredients, not sure what you intended the pizza one to be for, could you clarify?
+
+DM
+Daley, Micah1:12 PM
+What all else needs to be done and let me know where you need it?
+
+Ethan
+Ethan1:17 PM
+Could you maybe do the part that takes the ingredients and makes it into a recipe?
+
+Nova Rouff
+Nova Rouff (You)1:44 PM
+So the ingredients is a static list; you just need instancing and default values. the OrderPizza.py program will instance the ingredients list as a constant at the start, and create a "Pizza" object each time for a new pizza.
+I have to step away for a few hours; should be able to check in around 4:30PM-5PM.
+
+Ethan
+Ethan3:37 PM
+alr once i get added to the repo ive got some stuff i'll push out.I created class for ingredients, created basic item selector based off ingredients list.  still need to figure out "maximum of 8" part and make the ingredient selector loop, it stops after adding one topping. also need to do error handling for choosing topping numbers that don't exist, currently just asks again.
+
+Hudhaifa Bakaye
+Hudhaifa Bakaye5:28 PM
+Hey everyone, sorry I'm a  bit late. My GitHub username is bakayehudhaifa. I can do the program documentation.
+
+Nova Rouff
+Nova Rouff (You)5:52 PM
+￼ Hey all, sorry I got held up a little bit longer than I thought I would. I am about 30 minutes away from home. I will get on when I arrive.
+Right, I added bakayehudhaifa to the repo, I don't see any pull requests (or forks), so if you want to push, please send me your username so I can add you.
+
+Ethan
+Ethan7:20 PM
+I sent my username earlier, lmk when you've added me I can push my changes
+
+Nova Rouff
+Nova Rouff (You)7:38 PM
+Ethan I'm not seeing your username in the chat, I might just be blind. Can you send it again?
+
+Ethan
+Ethan7:44 PM
+Ohh I sent in DMs lol
+username leinamorrigan
+
+Nova Rouff
+Nova Rouff (You)8:11 PM
+added
+Daley, Micah still need yours
+
+Ethan
+Ethan9:37 PM
+Pushed my stuff to the repo, I should be able to do some more tmrw afterning
+Today
+
+Nova Rouff
+Nova Rouff (You)4:43 PM
+Okay, so. Ethan looks like the code you wrote wasn't the spec I had. I'm not sure what exactly I'm looking at here, to be honest. It's absolutely not OOP, which was the assignment requirements. I'm going to build out Pizza .py properly. Are you able to get the OrderPizza .py working from that logic in the next few hours?
+Also, for everyone; the project requires a group presentation. I'm assuming that we are just taking the L on that since we have struggled with coordinating so much. I can be online after 7PM if we do want to get together.
+Ethan changes made, let me know if you are able to make those fixes to OrderPizza .py
+
+Ethan
+Ethan6:14 PM
+I'll see what I can do, but I'm going to be honest I'm not confident I'll be able to finish by midnight. I'm not sure what about mine was bad, but wtvr. I'll do what I can.
+As for the presentation, unless someone else is able to do it, probably not happening. I definitely won't have time.
+Daley, Micah have you been able to do the part that takes the order and makes it into a recipe?
+
+❤️
+1
+Nova Rouff I'm getting errors with your self.menu. Your get_menu, get_pizza, and add_option methods all give errors about type object "Pizza" has no attribute "menu"
+
+Ethan
+Ethan6:59 PM
+Image 1 of 2 shared by Ethan
++1
+
+DM
+Daley, Micah7:02 PM
+If I’m added to the stuff then I’ll do it rq
+
+Ethan
+Ethan7:05 PM
+just clone it from the git for now, you can at least work on it, just cant upload it till nova adds you.
+
+Nova Rouff
+Nova Rouff (You)7:24 PM
+@ethan you need to create an instance of the pizza
+so "menu_list = Pizza()", then "menu_list.get_menu" will get you the menu object
+Correction;
+it's menu_list = Pizza.Pizza(), or if you use from instead of import at the top, "from Pizza import Pizza", then the above call is correct
+Daley, Micah You have been added to repo.
+
+DM
+Daley, Micah7:31 PM
+Alrighttt HR thank you
+
+Ethan
+Ethan9:14 PM
+OK, I've redone OrderPizza.py, main thing I'm struggling with right now is the topping tracking I guess? I've got it so that it no longer exits the program if it gets an error, since that's one of the requirements, but now if someone tries to add more than the max qty of a topping, as long as it's under 7 it still counts it. Not really sure how to get around that.
+I'm pushing my changes out now. (edited)
+
+Nova Rouff
+Nova Rouff (You)9:16 PM
+Roger, I'll take a look and see what I can add.
+
+👍
+1
+Really good! Issue on the qty count: you swapped the incremented total and add option call order. Otherwise, a few bugs around, working on that. I noticed you added try blocks on Pizza .py, I'm going to remove those. The Pizza class is an object, so it doesn't need logic beyond "raise error", OrderPizza handles those. Otherwise, just a few cleanup issues, I think.
+
+Ethan
+Ethan9:25 PM
+I added the try blocks in pizza so that it wouldn't crash on an error. Thats one of the things "handle invalid choices/quantities gracefully without crashing"
+Without those it crashes
+
+DM
+Daley, Micah9:26 PM
+Isnt what I was doing for orderpizza?
+Isnt what I was doing for orderpizza?
+
+DM
+Daley, Micah9:27 PM
+I was just running some debugs on it
+I’m pretty sure I’m finished with it if anything
+
+Ethan
+Ethan9:28 PM
+I thought you were doing the part that turns your selections into the recipe (edited)
+
+Nova Rouff
+Nova Rouff (You)9:32 PM
+So, because the calls to the pizza object instance are themselves inside try/except blocks, the instance raises the error, which is passed to the caller, which is inside the try block already and is processed as though the error came from itself.
+
+DM
+Daley, Micah9:44 PM
+Oh
+
+DM
+Daley, Micah9:44 PM
+No worries ig
+I’ll just redo it ra
+Rq
+You fully updated all the other files though right?
+
+Ethan
+Ethan9:45 PM
+I think its mostly done, I think Nova's making a few small changes right now?
+
+DM
+Daley, Micah9:46 PM
+Nova is fact checking our work correct?
+
+Nova Rouff
+Nova Rouff (You)9:58 PM
+I pushed a few commits up, fixed everything so it's working. A quick note, Ethan the Pizza .py file is source of truth for the menu, but there weren't enough helpers, so that's on me. I added the helpers and moved the logic over to use the object instance as source of truth.
+
+👍
+1
+We still need the code that prints out the instructions to make the Pizza, which needs function, which will be added to main .py
+I pushed another commit, that has the stub for the function. Daley, Micah I believe this your section?
+
+DM
+Daley, Micah10:05 PM
+What do you want me to name it?
+And that’s for the part that makes the order into a recipe correct?
+
+Nova Rouff
+Nova Rouff (You)10:11 PM
+Yup, that's the section, and I already created the function stub, so it's named, just returns nothing atm
+
+DM
+Daley, Micah10:14 PM
+Okay
+
+Nova Rouff
+Nova Rouff (You)10:38 PM
+Daley, Micah how we doing?
+
+DM
+Daley, Micah10:40 PM
+Image shared by Daley, Micah
+
+DM
+Daley, Micah10:40 PM
+I just ran through the whole thing and it gave me the instructions to make the pizza
+
+Nova Rouff
+Nova Rouff (You)10:43 PM
+push it up, if you would
+
+DM
+Daley, Micah10:43 PM
+Do you want me to give you a video of it
+
+Nova Rouff
+Nova Rouff (You)10:45 PM
+I mean, send it if you have it, but pushing the code up is more important.
+Daley, Micah You need any assistance?
+Daley, Micah hello?
+
+DM
+Daley, Micah11:00 PM
+Yeah
+
+DM
+Daley, Micah11:01 PM
+Play
+Mute
+0:06
+
+0:06
+1x
+Playback rate
+Enter picture in picture mode
+
+DM
+Daley, Micah11:01 PM
+I can add the file for now and you can check it real quickly
+
+DM
+Daley, Micah11:02 PM
+Uploads are disabled for rn so I’ll just paste the code I have
+
+Nova Rouff
+Nova Rouff (You)11:07 PM
+you should accept the github invite and push directly if you can
+otherwise send it here
+
+DM
+Daley, MicahJust now
+I think I put it up
+Check rq
+
+Nova Rouff
+Nova Rouff (You)Just now
+That's an empty file, looks like.
+
+DM
+Daley, MicahJust now
+Sorry
+Check again
+
+Nova Rouff
+Nova Rouff (You)Just now
+loaded, gimme a moment
+Okay. I need a honest answer here. 
+
+How much of this is you, and how much of this is AI? 
+
+1. You uploaded a file that ends with "... (9 lines left)"
+2. Your code is completely independent from the other 2 files. 
+3. You failed to use any object instancing; a critical component of the assignment.
+
+And yet, the code that is in here is something I would expect from my supervisor at work who has 15 years in the industry, not someone who doesn't know how to push to a git repo from the command line. 
+
+So, I ask again. 
+
+Is this AI?
+Daley, Micah
+
+Partly 
+The 9 lines part is my own error and the code being more dependent on the other codes is also mainly me because of the fact I was trying to pickup on where you left off more or less assisted considering I kinda scrapped it all together in the last minutes because what I was working on initially was no longer what we needed
+
+Nova Rouff
+Nova Rouff (You)Just now
+Okay, so. I don't understand here. I told you there was a function stub waiting. Additionally, I would have rather you asked if you didn't know what was going on.
+
+Daley, MicahJust now
+mainly was following off of what Ethan said he needed earlier which I miss read and then that all got cleared up later on from you
+Which is my fault
+but yes I should’ve asked
