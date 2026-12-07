@@ -8,12 +8,13 @@ def ChooseCrust():
 	while True:	
 		print("Crust Options: Regular(1a) or Gluten Free(1b)")
 		crust = input("Choose crust type: ").lower()
-		if crust == "1a" or input == "1b":
+		if crust == "1a" or crust == "1b":
+			print(pizzaclass.add_crust(crust))
 			break
 		else:
 			print("Error: Invalid crust type")
 			continue
-		print(pizzaclass.add_crust(crust))
+		
 
 def ChooseOptions():
 	print("Toppings")
