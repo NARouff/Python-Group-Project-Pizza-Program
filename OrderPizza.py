@@ -71,7 +71,7 @@ def DisplayPizza(pizzaclass):
 		try: 
 			print("Your pizza recipe: ") # print starter line and crust
 			print("\nIngredients (in order):")
-			print(f"{menu[crust][0]}")
+			print(f"1. {menu[crust][0]}")
 			step_num = 2
 			for item, qty in toppings.items(): # loop through toppings, printing each out in order, along with qty
 				print(f"{step_num}. {menu[item][0]}: {qty} x {menu[item][1]}")
