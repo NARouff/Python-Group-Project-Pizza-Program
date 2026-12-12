@@ -85,6 +85,7 @@ def DisplayPizza(pizzaclass):
 					print(f"{instr_step}. Spread {qty} x {menu[item][1]} of {menu[item][0]} evenly over the pizza.")
 				else:
 					print(f"{instr_step}. Add {qty} x {menu[item][1]} of {menu[item][0]}.")
+				instr_step += 1
 			print(f"{instr_step}. Bake at 425 Degrees Fahrenheit (220 Celsius) for 12-15 minutes until the crust is golden brown and toppings are cooked/heated through.")
 			print(f"{instr_step + 1}. Remove from oven, let cool for 3-5 minutes, slice, and serve.")
 		except KeyError as e:
