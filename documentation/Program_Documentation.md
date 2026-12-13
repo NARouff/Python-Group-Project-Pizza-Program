@@ -68,8 +68,8 @@ Build an interactive Python console application that simulates placing a custom 
 
 See /documentation/screenshots for results.
 
-| Test Case | Scenario | Expected Result | Status |
-| :--- | :--- | :--- | :--- |
+| Test Case | Scenario | Expected Result |
+| :--- | :--- | :--- |
 | TC-01 | Standard order (regular crust, 1/2 cup red sauce, pepperoni, dried basil) | Prints accurate recipe in order + cooking instructions |
 | TC-02 | Maximum limit test (select 8 total ingredients) | Automatically stops at 8 items and prints recipe |
 | TC-03 | Invalid menu input (letters/numbers out of range, blank input) | Displays error message and re-prompts without crashing |
