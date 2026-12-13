@@ -61,20 +61,16 @@ Build an interactive Python console application that simulates placing a custom 
    - Otherwise, ask whether to `continue` or `finished`.
 4. Print the formatted pizza recipe in exact placement order followed by cooking instructions.
 
----
-
-## 3. Coding
-*(To be finalized after team code modules are merged into `main`.)*
 
 ---
 
-## 4. Testing & Screen Captures
+## 3. Testing & Screen Captures
+
+See /documentation/screenshots for results.
 
 | Test Case | Scenario | Expected Result | Status |
 | :--- | :--- | :--- | :--- |
-| TC-01 | Standard order (regular crust, 1/2 cup red sauce, pepperoni, dried basil) | Prints accurate recipe in order + cooking instructions | Pending |
-| TC-02 | Maximum limit test (select 8 total ingredients) | Automatically stops at 8 items and prints recipe | Pending |
-| TC-03 | Invalid menu input (letters/numbers out of range, blank input) | Displays error message and re-prompts without crashing | Pending |
-| TC-04 | Edge case (gluten-free crust, no red sauce, early finish) | Omits sauce, preserves count accurately, prints recipe | Pending |
-
-*(Attach terminal screenshots for TC-01 through TC-04 here once code testing is complete.)*
+| TC-01 | Standard order (regular crust, 1/2 cup red sauce, pepperoni, dried basil) | Prints accurate recipe in order + cooking instructions |
+| TC-02 | Maximum limit test (select 8 total ingredients) | Automatically stops at 8 items and prints recipe |
+| TC-03 | Invalid menu input (letters/numbers out of range, blank input) | Displays error message and re-prompts without crashing |
+| TC-04 | Edge case (gluten-free crust, no red sauce, early finish) | Omits sauce, preserves count accurately, prints recipe |
